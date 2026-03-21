@@ -1,1 +1,116 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>アイドル事務所経営シミュレーター</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🎤 アイドル事務所 アイドル事務所経営シミュレーター</h1><p class="sub">idol-agency</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アイドル事務所</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:linear-gradient(135deg,#fdf2f8,#fce7f3,#fbcfe8);min-height:100vh;color:#831843}
+header{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);padding:1rem;text-align:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 20px rgba(219,39,119,.15)}
+header h1{font-size:1.5rem;background:linear-gradient(135deg,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stats-bar{display:flex;justify-content:center;gap:1rem;margin-top:.4rem;font-size:.78rem;color:#be185d}
+.container{max-width:640px;margin:0 auto;padding:1rem}
+.card{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:16px;padding:1.1rem;margin-bottom:.8rem;box-shadow:0 4px 20px rgba(219,39,119,.08);border:1px solid rgba(251,207,232,.5)}
+.card h2{color:#be185d;font-size:1rem;margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.btn{display:inline-flex;align-items:center;gap:.3rem;padding:.5rem 1rem;background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;border:none;border-radius:10px;font-size:.82rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.btn:hover{transform:scale(1.03);box-shadow:0 3px 15px rgba(219,39,119,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-sm{padding:.3rem .6rem;font-size:.75rem}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn-blue{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.btn-green{background:linear-gradient(135deg,#10b981,#059669)}
+.btn-danger{background:#ef4444}
+.idol-card{background:linear-gradient(135deg,#fdf2f8,#fff);border-radius:12px;padding:.8rem;margin-bottom:.6rem;border:1px solid #fce7f3;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.idol-name{font-size:.95rem;font-weight:700;color:#be185d;margin-bottom:.3rem}
+.stat-bars{display:grid;gap:.3rem;margin:.4rem 0}
+.stat-row{display:flex;align-items:center;gap:.5rem;font-size:.75rem}
+.stat-row span:first-child{width:50px;color:#9d174d}
+.bar-bg{flex:1;height:10px;background:#fce7f3;border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:5px;transition:width .5s ease}
+.bar-dance{background:linear-gradient(90deg,#ec4899,#f472b6)}
+.bar-vocal{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.bar-charm{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.stat-row span:last-child{width:25px;text-align:right;color:#be185d;font-weight:600}
+.idol-actions{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.4rem}
+.fans-display{font-size:.72rem;color:#9d174d;margin-top:.2rem}
+input,select{padding:.45rem .7rem;border:1.5px solid #fbcfe8;border-radius:8px;font-size:.85rem;background:#fff;color:#831843;outline:none;font-family:inherit;margin-bottom:.4rem;width:100%}
+input:focus{border-color:#ec4899}
+.log{max-height:150px;overflow-y:auto;font-size:.75rem;color:#9d174d;padding:.5rem;background:rgba(253,242,248,.5);border-radius:8px;line-height:1.6}
+.log-entry{padding:.15rem 0;border-bottom:1px solid rgba(251,207,232,.3)}
+.hidden{display:none}
+.tabs{display:flex;gap:.4rem;margin-bottom:.8rem}
+.tab{flex:1;padding:.5rem;text-align:center;background:rgba(255,255,255,.6);border:1.5px solid transparent;border-radius:10px;cursor:pointer;font-size:.82rem;color:#be185d;transition:all .2s;font-weight:600}
+.tab.active{background:#fff;border-color:#ec4899}
+.concert-item{background:#fdf2f8;padding:.6rem;border-radius:8px;margin-bottom:.4rem;font-size:.82rem}
+@media(max-width:480px){.stats-bar{font-size:.7rem;gap:.6rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>🎤 アイドル事務所</h1>
+<div class="stats-bar">
+<span id="moneyDisplay">💰 10000円</span>
+<span id="fameDisplay">⭐ 名声: 0</span>
+<span id="weekDisplay">📅 第1週</span>
+</div>
+</header>
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="switchTab('idols')">アイドル</div>
+<div class="tab" onclick="switchTab('concert')">コンサート</div>
+<div class="tab" onclick="switchTab('log')">ログ</div>
+</div>
+<div id="tab-idols">
+<div class="card">
+<h2>✨ 新規スカウト</h2>
+<input id="idolName" placeholder="アイドル名を入力">
+<button class="btn" onclick="scoutIdol()" style="width:100%;justify-content:center">🔍 スカウトする（3000円）</button>
+</div>
+<div id="idolList"></div>
+</div>
+<div id="tab-concert" class="hidden">
+<div class="card">
+<h2>🎵 コンサートを開催</h2>
+<select id="concertIdol"><option value="">アイドルを選択</option></select>
+<select id="concertVenue">
+<option value="live_house" data-cost="2000">ライブハウス（2000円）</option>
+<option value="hall" data-cost="5000">ホール（5000円）</option>
+<option value="arena" data-cost="15000">アリーナ（15000円）</option>
+</select>
+<button class="btn btn-gold" onclick="holdConcert()" style="width:100%;justify-content:center">🎵 開催する</button>
+</div>
+<div id="concertHistory"></div>
+</div>
+<div id="tab-log" class="hidden">
+<div class="card"><h2>📋 活動ログ</h2><div class="log" id="logContent"></div></div>
+</div>
+</div>
+<script>
+let state=JSON.parse(localStorage.getItem('idolAgency')||'null')||{money:10000,fame:0,week:1,idols:[],logs:[],concerts:[]};
+function save(){localStorage.setItem('idolAgency',JSON.stringify(state))}
+function addLog(msg){state.logs.unshift({msg,week:state.week});if(state.logs.length>50)state.logs.pop();save()}
+function switchTab(t){document.querySelectorAll('.tab').forEach((el,i)=>{const tabs=['idols','concert','log'];el.classList.toggle('active',tabs[i]===t)});['idols','concert','log'].forEach(n=>document.getElementById('tab-'+n).classList.toggle('hidden',n!==t));if(t==='concert')updateConcertSelect();if(t==='log')renderLog()}
+function updateUI(){document.getElementById('moneyDisplay').textContent=`💰 ${state.money.toLocaleString()}円`;document.getElementById('fameDisplay').textContent=`⭐ 名声: ${state.fame}`;document.getElementById('weekDisplay').textContent=`📅 第${state.week}週`}
+function scoutIdol(){const name=document.getElementById('idolName').value.trim();if(!name){alert('名前を入力してください');return}if(state.money<3000){alert('資金が足りません');return}
+state.money-=3000;const idol={name,dance:Math.floor(Math.random()*30)+10,vocal:Math.floor(Math.random()*30)+10,charm:Math.floor(Math.random()*30)+10,fans:0,id:Date.now()};
+state.idols.push(idol);document.getElementById('idolName').value='';addLog(`${name}をスカウトしました！`);updateUI();renderIdols()}
+function renderIdols(){const el=document.getElementById('idolList');if(!state.idols.length){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:#be185d;opacity:.6;font-size:.85rem">まだアイドルがいません。スカウトしましょう！</div>';return}
+el.innerHTML=state.idols.map(idol=>`<div class="idol-card"><div class="idol-name">🌟 ${idol.name}</div><div class="stat-bars"><div class="stat-row"><span>💃 ダンス</span><div class="bar-bg"><div class="bar-fill bar-dance" style="width:${idol.dance}%"></div></div><span>${idol.dance}</span></div><div class="stat-row"><span>🎤 ボーカル</span><div class="bar-bg"><div class="bar-fill bar-vocal" style="width:${idol.vocal}%"></div></div><span>${idol.vocal}</span></div><div class="stat-row"><span>✨ 魅力</span><div class="bar-bg"><div class="bar-fill bar-charm" style="width:${idol.charm}%"></div></div><span>${idol.charm}</span></div></div><div class="fans-display">👥 ファン: ${idol.fans.toLocaleString()}人</div><div class="idol-actions"><button class="btn btn-sm" onclick="train(${idol.id},'dance')">💃 ダンス練習(500円)</button><button class="btn btn-sm btn-blue" onclick="train(${idol.id},'vocal')">🎤 ボイトレ(500円)</button><button class="btn btn-sm btn-gold" onclick="train(${idol.id},'charm')">✨ 魅力UP(500円)</button><button class="btn btn-sm btn-danger" onclick="fireIdol(${idol.id})">解雇</button></div></div>`).join('')}
+function train(id,stat){if(state.money<500){alert('資金が足りません');return}
+const idol=state.idols.find(i=>i.id===id);if(!idol)return;state.money-=500;const gain=Math.floor(Math.random()*8)+3;const key=stat==='dance'?'dance':stat==='vocal'?'vocal':'charm';idol[key]=Math.min(100,idol[key]+gain);const labels={dance:'ダンス',vocal:'ボーカル',charm:'魅力'};addLog(`${idol.name}の${labels[stat]}が+${gain}上がった！(${idol[key]})`);advanceWeek();updateUI();renderIdols()}
+function holdConcert(){const sel=document.getElementById('concertIdol');const venue=document.getElementById('concertVenue');const idolId=+sel.value;if(!idolId){alert('アイドルを選択してください');return}
+const costs={live_house:2000,hall:5000,arena:15000};const cost=costs[venue.value];if(state.money<cost){alert('資金が足りません');return}
+const idol=state.idols.find(i=>i.id===idolId);const power=idol.dance+idol.vocal+idol.charm;const luck=Math.random()*0.5+0.75;const score=Math.floor(power*luck);const revenue=Math.floor(score*(venue.value==='arena'?80:venue.value==='hall'?40:15));const newFans=Math.floor(score*(venue.value==='arena'?5:venue.value==='hall'?2:0.8));state.money-=cost;state.money+=revenue;idol.fans+=newFans;state.fame+=Math.floor(score/10);const venueNames={live_house:'ライブハウス',hall:'ホール',arena:'アリーナ'};
+state.concerts.unshift({idol:idol.name,venue:venueNames[venue.value],revenue,fans:newFans,score,week:state.week});addLog(`${idol.name}の${venueNames[venue.value]}コンサート！収益:${revenue.toLocaleString()}円 新規ファン:${newFans}人`);advanceWeek();updateUI();renderIdols();renderConcerts()}
+function fireIdol(id){const idol=state.idols.find(i=>i.id===id);if(!confirm(`${idol.name}を解雇しますか？`))return;state.idols=state.idols.filter(i=>i.id!==id);addLog(`${idol.name}が事務所を去りました`);save();renderIdols()}
+function advanceWeek(){state.week++;save()}
+function updateConcertSelect(){const sel=document.getElementById('concertIdol');sel.innerHTML='<option value="">アイドルを選択</option>'+state.idols.map(i=>`<option value="${i.id}">${i.name}</option>`).join('');renderConcerts()}
+function renderConcerts(){const el=document.getElementById('concertHistory');if(!state.concerts.length){el.innerHTML='';return}
+el.innerHTML='<div class="card"><h2>📜 コンサート履歴</h2>'+state.concerts.slice(0,10).map(c=>`<div class="concert-item"><strong>${c.idol}</strong> @ ${c.venue}（第${c.week}週）<br>💰 ${c.revenue.toLocaleString()}円 ｜ 👥 +${c.fans}人 ｜ 🎯 ${c.score}pt</div>`).join('')+'</div>'}
+function renderLog(){document.getElementById('logContent').innerHTML=state.logs.map(l=>`<div class="log-entry">【第${l.week}週】${l.msg}</div>`).join('')||'<div style="text-align:center;color:#be185d;opacity:.5">ログはまだありません</div>'}
+updateUI();renderIdols()
+</script>
+</body>
+</html>
