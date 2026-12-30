@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結するアイドル事務所アプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/idol-agency/
+
+## ライセンス
+
+[MIT License](LICENSE)
